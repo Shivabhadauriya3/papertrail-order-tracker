@@ -16,6 +16,15 @@ Open the Vite URL shown by `npm run dev` (normally `http://localhost:5173`). The
 
 The sample orders are loaded from `data/orders.json` into `data/orders.db` on first start. The database is intentionally ignored by Git. To reset the demo after stopping the server, remove only `data/orders.db` and restart.
 
+## Deploy on Render
+
+1. In the Render dashboard, create a **Web Service** from `Shivabhadauriya3/papertrail-order-tracker`, using the `main` branch and Node runtime.
+2. Set the build command to `npm ci && npm run build` and the start command to `npm start`.
+3. Attach a persistent disk mounted at `/var/data`, then set `DATABASE_PATH` to `/var/data/orders.db`. `AS_OF_DATE` is optional; it defaults to `2027-01-11`.
+4. Deploy. Render supplies `PORT`; the app serves the built frontend and API from the same service.
+
+Render's filesystem is otherwise ephemeral, and persistent disks require a paid web service. Without a disk, SQLite data can disappear on a restart or redeploy. Keep this as a single service instance; use PostgreSQL instead if you need multiple instances or a free-tier persistent database.
+
 ## Product and data decisions
 
 - The comparison date defaults to **Monday, 11 January 2027** in `server/config.ts`. Set `AS_OF_DATE` to a valid `YYYY-MM-DD` value to change it for all risk calculations.
