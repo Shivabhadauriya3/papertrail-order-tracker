@@ -19,7 +19,7 @@ The sample orders are loaded from `data/orders.json` into `data/orders.db` on fi
 ## Deploy on Render
 
 1. In the Render dashboard, create a **Web Service** from `Shivabhadauriya3/papertrail-order-tracker`, using the `main` branch and Node runtime.
-2. Set the build command to `npm ci && npm run build` and the start command to `npm start`.
+2. Set the build command to `npm ci --include=dev && npm run build` and the start command to `npm start`.
 3. Attach a persistent disk mounted at `/var/data`, then set `DATABASE_PATH` to `/var/data/orders.db`. `AS_OF_DATE` is optional; it defaults to `2027-01-11`.
 4. Deploy. Render supplies `PORT`; the app serves the built frontend and API from the same service.
 
